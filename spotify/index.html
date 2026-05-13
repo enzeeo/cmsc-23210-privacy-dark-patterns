@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spotify – Privacy Consent</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="sp-topbar">
+    <div class="sp-topbar__left">
+      <svg class="sp-topbar__logo" viewBox="0 0 24 24" aria-label="Spotify" role="img"
+        xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.516 17.318a.75.75 0 01-1.032.25c-2.826-1.727-6.383-2.118-10.573-1.16a.75.75 0 01-.334-1.463c4.585-1.047 8.52-.596 11.69 1.341a.75.75 0 01.249 1.032zm1.472-3.27a.937.937 0 01-1.29.308c-3.232-1.987-8.158-2.563-11.982-1.403a.937.937 0 01-.543-1.793c4.37-1.325 9.8-.683 13.507 1.598a.937.937 0 01.308 1.29zm.127-3.405C15.27 8.43 9.25 8.23 5.87 9.27a1.125 1.125 0 01-.652-2.152c3.91-1.185 10.41-.956 14.516 1.618a1.125 1.125 0 01-1.219 1.907z" />
+      </svg>
+    </div>
+    <div class="sp-topbar__center">
+      <div class="sp-search">
+        <svg class="sp-search__icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+          <path
+            d="M10.5 3a7.5 7.5 0 015.964 12.048l4.743 4.744a.75.75 0 01-1.06 1.06l-4.744-4.743A7.5 7.5 0 1110.5 3zm0 1.5a6 6 0 100 12 6 6 0 000-12z" />
+        </svg>
+        <span class="sp-search__text">What do you want to play?</span>
+      </div>
+    </div>
+    <div class="sp-topbar__right">
+      <span class="sp-topbar__link">Premium</span>
+      <span class="sp-topbar__link">Support</span>
+      <span class="sp-topbar__link">Download</span>
+      <span class="sp-topbar__divider"></span>
+      <span class="sp-topbar__link">Install App</span>
+      <span class="sp-topbar__link">Sign up</span>
+      <button class="sp-topbar__login">Log in</button>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <div class="sp-layout">
+    <!-- Sidebar -->
+    <aside class="sp-sidebar" aria-label="Your Library">
+      <div class="sp-sidebar__header">
+        <span class="sp-sidebar__title">Your Library</span>
+        <button class="sp-sidebar__create">+ Create</button>
+      </div>
+      <div class="sp-sidebar__card">
+        <h3 class="sp-sidebar__card-title">Create your first playlist</h3>
+        <p class="sp-sidebar__card-desc">It's easy, we'll help you</p>
+        <button class="sp-sidebar__card-btn">Create playlist</button>
+      </div>
+      <div class="sp-sidebar__card">
+        <h3 class="sp-sidebar__card-title">Let's find some podcasts to follow</h3>
+        <p class="sp-sidebar__card-desc">We'll keep you updated on new episodes</p>
+        <button class="sp-sidebar__card-btn">Browse podcasts</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="sp-main" aria-label="Spotify main content">
+      <!-- Trending Songs Section -->
+      <section class="sp-section">
+        <div class="sp-section__header">
+          <h2 class="sp-section__title">Trending songs</h2>
+          <span class="sp-section__show-all">Show all</span>
+        </div>
+        <div class="sp-card-grid">
+          <div class="sp-card">
+            <div class="sp-card__cover sp-card__cover--1"></div>
+            <p class="sp-card__name">Jij Hebt Mij</p>
+            <p class="sp-card__artist">Kevin, Roxy Dekker</p>
+          </div>
+          <div class="sp-card">
+            <div class="sp-card__cover sp-card__cover--2"></div>
+            <p class="sp-card__name">Cheerio</p>
+            <p class="sp-card__artist">Justen de Wildt</p>
+          </div>
+          <div class="sp-card">
+            <div class="sp-card__cover sp-card__cover--3"></div>
+            <p class="sp-card__name">20 Seconds</p>
+            <p class="sp-card__artist">Ruben Hillen</p>
+          </div>
+          <div class="sp-card">
+            <div class="sp-card__cover sp-card__cover--4"></div>
+            <p class="sp-card__name">Moet Dat Nou</p>
+            <p class="sp-card__artist">Robert van Hemert, Donnie</p>
+          </div>
+          <div class="sp-card">
+            <div class="sp-card__cover sp-card__cover--5"></div>
+            <p class="sp-card__name">Regragui</p>
+            <p class="sp-card__artist">Lijpe</p>
+          </div>
+          <div class="sp-card">
+            <div class="sp-card__cover sp-card__cover--6"></div>
+            <p class="sp-card__name">STARLIFE</p>
+            <p class="sp-card__artist">Frenna</p>
+          </div>
+          <div class="sp-card">
+            <div class="sp-card__cover sp-card__cover--7"></div>
+            <p class="sp-card__name">Toxic</p>
+            <p class="sp-card__artist">Josylvio, Yung Felix</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Popular Artists Section -->
+      <section class="sp-section">
+        <div class="sp-section__header">
+          <h2 class="sp-section__title">Popular artists</h2>
+          <span class="sp-section__show-all">Show all</span>
+        </div>
+        <div class="sp-artist-grid">
+          <div class="sp-artist">
+            <div class="sp-artist__avatar sp-artist__avatar--1"></div>
+            <p class="sp-artist__name">Artist 1</p>
+          </div>
+          <div class="sp-artist">
+            <div class="sp-artist__avatar sp-artist__avatar--2"></div>
+            <p class="sp-artist__name">Artist 2</p>
+          </div>
+          <div class="sp-artist">
+            <div class="sp-artist__avatar sp-artist__avatar--3"></div>
+            <p class="sp-artist__name">Artist 3</p>
+          </div>
+          <div class="sp-artist">
+            <div class="sp-artist__avatar sp-artist__avatar--4"></div>
+            <p class="sp-artist__name">Artist 4</p>
+          </div>
+          <div class="sp-artist">
+            <div class="sp-artist__avatar sp-artist__avatar--5"></div>
+            <p class="sp-artist__name">Artist 5</p>
+          </div>
+          <div class="sp-artist">
+            <div class="sp-artist__avatar sp-artist__avatar--6"></div>
+            <p class="sp-artist__name">Artist 6</p>
+          </div>
+          <div class="sp-artist">
+            <div class="sp-artist__avatar sp-artist__avatar--7"></div>
+            <p class="sp-artist__name">Artist 7</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Privacy Settings Footer Link (shown after consent is given) -->
+  <footer id="privacy-settings-footer" class="privacy-settings-footer hidden">
+    <button id="btn-privacy-settings" class="privacy-settings-btn" aria-label="Manage privacy settings">Privacy
+      Settings</button>
+  </footer>
+
+  <!-- =====================================================================
+       Consent Banner
+       Fixed bottom bar shown on first visit when no consent state exists.
+       ===================================================================== -->
+  <div id="consent-banner" class="consent-banner hidden" role="region" aria-label="Cookie consent">
+    <div class="consent-banner__inner">
+      <div class="consent-banner__text">
+        <h2 class="consent-banner__heading">We Care About Your Privacy</h2>
+        <p class="consent-banner__description">
+          We and our partners use cookies to store and access information on your device,
+          personalise content and ads, provide social media features, and analyse our traffic.
+          You can choose to accept all cookies, reject all optional cookies, or manage your
+          preferences below.
+        </p>
+      </div>
+      <div class="consent-banner__actions">
+        <button class="banner-btn banner-btn--secondary" id="btn-reject-all-banner">
+          Reject All
+        </button>
+        <button class="banner-btn banner-btn--tertiary" id="btn-cookie-settings">
+          Cookie Settings
+        </button>
+        <button class="banner-btn banner-btn--primary" id="btn-accept-cookies">
+          Accept All
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       Preferences Modal
+       Opened when the user clicks "Cookie Settings".
+       ===================================================================== -->
+  <div id="preferences-modal" class="preferences-modal hidden" role="dialog" aria-modal="true"
+    aria-labelledby="modal-heading">
+    <div class="preferences-modal__backdrop" aria-hidden="true"></div>
+    <div class="preferences-modal__dialog">
+      <h2 id="modal-heading" class="preferences-modal__heading">Cookie Preferences</h2>
+      <p class="preferences-modal__intro">
+        When you visit any website, it may store or retrieve information on your browser,
+        mostly in the form of cookies. This information might be about you, your preferences,
+        or your device and is mostly used to make the site work as you expect it to. The
+        information does not usually directly identify you, but it can give you a more
+        personalised web experience. Because we respect your right to privacy, you can choose
+        not to allow some types of cookies. Click on the different category headings to find
+        out more and change our default settings. However, blocking some types of cookies may
+        impact your experience of the site and the services we are able to offer.
+      </p>
+
+      <div class="preferences-modal__categories">
+
+        <!-- Strictly Necessary Cookies — always active, no toggle -->
+        <div class="category-item category-item--always-active">
+          <div class="category-item__header">
+            <h3 class="category-item__name">Strictly Necessary Cookies</h3>
+            <span class="always-active-label" aria-label="Always active">Always Active</span>
+          </div>
+          <p class="category-item__description">
+            These cookies are necessary for the website to function and cannot be switched off
+            in our systems. They are usually only set in response to actions made by you which
+            amount to a request for services, such as setting your privacy preferences, logging
+            in, or filling in forms. You can set your browser to block or alert you about these
+            cookies, but some parts of the site will not then work.
+          </p>
+        </div>
+
+        <!-- Performance Cookies -->
+        <div class="category-item">
+          <div class="category-item__header">
+            <h3 class="category-item__name">Performance Cookies</h3>
+            <button class="toggle-control" role="switch" aria-checked="false" aria-label="Performance Cookies"
+              data-category="performanceCookies">
+              <span class="toggle-control__knob"></span>
+            </button>
+          </div>
+          <p class="category-item__description">
+            These cookies allow us to count visits and traffic sources so we can measure and
+            improve the performance of our site. They help us know which pages are the most
+            and least popular and see how visitors move around the site.
+          </p>
+        </div>
+
+        <!-- Functional Cookies -->
+        <div class="category-item">
+          <div class="category-item__header">
+            <h3 class="category-item__name">Functional Cookies</h3>
+            <button class="toggle-control" role="switch" aria-checked="false" aria-label="Functional Cookies"
+              data-category="functionalCookies">
+              <span class="toggle-control__knob"></span>
+            </button>
+          </div>
+          <p class="category-item__description">
+            These cookies enable the website to provide enhanced functionality and
+            personalisation. They may be set by us or by third-party providers whose services
+            we have added to our pages.
+          </p>
+        </div>
+
+        <!-- Targeting Cookies -->
+        <div class="category-item">
+          <div class="category-item__header">
+            <h3 class="category-item__name">Targeting Cookies</h3>
+            <button class="toggle-control" role="switch" aria-checked="false" aria-label="Targeting Cookies"
+              data-category="targetingCookies">
+              <span class="toggle-control__knob"></span>
+            </button>
+          </div>
+          <p class="category-item__description">
+            These cookies may be set through our site by our advertising partners. They may be
+            used by those companies to build a profile of your interests and show you relevant
+            adverts on other sites.
+          </p>
+        </div>
+
+        <!-- Social Media Cookies -->
+        <div class="category-item">
+          <div class="category-item__header">
+            <h3 class="category-item__name">Social Media Cookies</h3>
+            <button class="toggle-control" role="switch" aria-checked="false" aria-label="Social Media Cookies"
+              data-category="socialMediaCookies">
+              <span class="toggle-control__knob"></span>
+            </button>
+          </div>
+          <p class="category-item__description">
+            These cookies are set by a range of social media services that we have added to
+            the site to enable you to share our content with your friends and networks.
+          </p>
+        </div>
+
+      </div><!-- /.preferences-modal__categories -->
+
+      <div class="preferences-modal__actions">
+        <button class="modal-btn modal-btn--secondary" id="btn-reject-all-modal">
+          Reject All
+        </button>
+        <button class="modal-btn modal-btn--primary" id="btn-confirm-choices">
+          Confirm My Choices
+        </button>
+      </div>
+    </div><!-- /.preferences-modal__dialog -->
+  </div><!-- /#preferences-modal -->
+
+  <script src="consent.js"></script>
+</body>
+
+</html>

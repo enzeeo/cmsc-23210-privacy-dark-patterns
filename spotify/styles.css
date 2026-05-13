@@ -1,0 +1,900 @@
+/* ==========================================================================
+   Spotify Privacy Consent UI — Styles
+   Dark-themed, Spotify-branded, WCAG 2.1 AA compliant
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   CSS Custom Properties — Spotify palette
+   -------------------------------------------------------------------------- */
+:root {
+  /* Spotify brand colors */
+  --spotify-black: #121212;
+  --spotify-dark: #181818;
+  --spotify-surface: #282828;
+  --spotify-surface-alt: #333333;
+  --spotify-green: #1DB954;
+  --spotify-green-hover: #1ed760;
+  --spotify-green-focus: #169c46;
+  --spotify-white: #ffffff;
+  --spotify-text: #ffffff;
+  --spotify-text-sub: #b3b3b3;
+  --spotify-border: #3e3e3e;
+
+  /* Button — secondary (Reject All) */
+  --btn-secondary-bg: transparent;
+  --btn-secondary-text: #ffffff;
+  --btn-secondary-border: #ffffff;
+  --btn-secondary-hover-bg: rgba(255, 255, 255, 0.1);
+
+  /* Button — tertiary (Cookie Settings) */
+  --btn-tertiary-bg: transparent;
+  --btn-tertiary-text: #b3b3b3;
+  --btn-tertiary-border: #b3b3b3;
+  --btn-tertiary-hover-bg: rgba(255, 255, 255, 0.07);
+
+  /* Toggle */
+  --toggle-off-bg: #535353;
+  --toggle-on-bg: #1DB954;
+  --toggle-knob: #ffffff;
+  --toggle-width: 50px;
+  --toggle-height: 26px;
+  --toggle-knob-sz: 20px;
+
+  /* Spacing */
+  --sp-xs: 0.25rem;
+  --sp-sm: 0.5rem;
+  --sp-md: 1rem;
+  --sp-lg: 1.5rem;
+  --sp-xl: 2rem;
+  --sp-2xl: 3rem;
+
+  /* Typography */
+  --font: "Circular", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: 2rem;
+
+  /* Radii */
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-pill: 500px;
+
+  /* Transitions */
+  --t-fast: 150ms ease;
+  --t-normal: 250ms ease;
+}
+
+/* --------------------------------------------------------------------------
+   Base / Reset
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--fs-md);
+  color: var(--spotify-text);
+  background-color: var(--spotify-black);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --------------------------------------------------------------------------
+   Utility
+   -------------------------------------------------------------------------- */
+.hidden {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Page background (simulated Spotify content)
+   -------------------------------------------------------------------------- */
+/* Top Navigation Bar */
+.sp-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 800;
+  height: 64px;
+  background-color: #000000;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--sp-lg);
+  gap: var(--sp-md);
+}
+
+.sp-topbar__left {
+  display: flex;
+  align-items: center;
+}
+
+.sp-topbar__logo {
+  width: 32px;
+  height: 32px;
+  fill: var(--spotify-white);
+}
+
+.sp-topbar__center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.sp-search {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-sm);
+  background-color: var(--spotify-surface);
+  border-radius: var(--r-pill);
+  padding: 0.5rem 1rem;
+  width: 100%;
+  max-width: 400px;
+  color: var(--spotify-text-sub);
+}
+
+.sp-search__icon {
+  flex-shrink: 0;
+}
+
+.sp-search__text {
+  font-size: var(--fs-sm);
+}
+
+.sp-topbar__right {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-md);
+}
+
+.sp-topbar__link {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--spotify-text-sub);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sp-topbar__link:hover {
+  color: var(--spotify-white);
+}
+
+.sp-topbar__divider {
+  width: 1px;
+  height: 24px;
+  background-color: var(--spotify-border);
+}
+
+.sp-topbar__login {
+  background-color: var(--spotify-white);
+  color: #000;
+  border: none;
+  border-radius: var(--r-pill);
+  padding: 0.5rem 1.5rem;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Layout — sidebar + main */
+.sp-layout {
+  display: flex;
+  margin-top: 64px;
+  min-height: calc(100vh - 64px);
+  padding-bottom: 160px;
+  /* space for consent banner */
+}
+
+/* Sidebar */
+.sp-sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background-color: #000000;
+  padding: var(--sp-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+  overflow-y: auto;
+}
+
+.sp-sidebar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--sp-sm) 0;
+}
+
+.sp-sidebar__title {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--spotify-text-sub);
+}
+
+.sp-sidebar__create {
+  background: none;
+  border: none;
+  color: var(--spotify-text-sub);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sp-sidebar__create:hover {
+  color: var(--spotify-white);
+}
+
+.sp-sidebar__card {
+  background-color: var(--spotify-surface);
+  border-radius: var(--r-md);
+  padding: var(--sp-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-sm);
+}
+
+.sp-sidebar__card-title {
+  margin: 0;
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--spotify-white);
+}
+
+.sp-sidebar__card-desc {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--spotify-text-sub);
+}
+
+.sp-sidebar__card-btn {
+  align-self: flex-start;
+  background-color: var(--spotify-white);
+  color: #000;
+  border: none;
+  border-radius: var(--r-pill);
+  padding: 0.4rem 1rem;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: var(--sp-sm);
+}
+
+/* Main content area */
+.sp-main {
+  flex: 1;
+  background-color: var(--spotify-black);
+  padding: var(--sp-xl);
+  overflow-y: auto;
+}
+
+/* Sections */
+.sp-section {
+  margin-bottom: var(--sp-2xl);
+}
+
+.sp-section__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--sp-lg);
+}
+
+.sp-section__title {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--spotify-white);
+}
+
+.sp-section__show-all {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--spotify-text-sub);
+  cursor: pointer;
+}
+
+.sp-section__show-all:hover {
+  text-decoration: underline;
+  color: var(--spotify-white);
+}
+
+/* Song Card Grid */
+.sp-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--sp-lg);
+}
+
+.sp-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-xs);
+}
+
+.sp-card__cover {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--r-md);
+  background-color: var(--spotify-surface-alt);
+}
+
+/* Placeholder cover colors */
+.sp-card__cover--1 {
+  background: linear-gradient(135deg, #2d4a3e, #1a2f26);
+}
+
+.sp-card__cover--2 {
+  background: linear-gradient(135deg, #1db954, #0d6b30);
+}
+
+.sp-card__cover--3 {
+  background: linear-gradient(135deg, #4a90d9, #1e3a5f);
+}
+
+.sp-card__cover--4 {
+  background: linear-gradient(135deg, #d94a4a, #5f1e1e);
+}
+
+.sp-card__cover--5 {
+  background: linear-gradient(135deg, #d9a84a, #5f4a1e);
+}
+
+.sp-card__cover--6 {
+  background: linear-gradient(135deg, #f5c518, #8a6f0d);
+}
+
+.sp-card__cover--7 {
+  background: linear-gradient(135deg, #8b5cf6, #4c1d95);
+}
+
+.sp-card__name {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--spotify-white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sp-card__artist {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--spotify-text-sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Artist Grid */
+.sp-artist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--sp-lg);
+}
+
+.sp-artist {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-sm);
+}
+
+.sp-artist__avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background-color: var(--spotify-surface-alt);
+}
+
+/* Placeholder avatar colors */
+.sp-artist__avatar--1 {
+  background: linear-gradient(135deg, #535353, #282828);
+}
+
+.sp-artist__avatar--2 {
+  background: linear-gradient(135deg, #6b5b4f, #3d3028);
+}
+
+.sp-artist__avatar--3 {
+  background: linear-gradient(135deg, #4a6b5b, #283d30);
+}
+
+.sp-artist__avatar--4 {
+  background: linear-gradient(135deg, #5b4a6b, #30283d);
+}
+
+.sp-artist__avatar--5 {
+  background: linear-gradient(135deg, #6b6b4a, #3d3d28);
+}
+
+.sp-artist__avatar--6 {
+  background: linear-gradient(135deg, #4a5b6b, #28303d);
+}
+
+.sp-artist__avatar--7 {
+  background: linear-gradient(135deg, #6b4a4a, #3d2828);
+}
+
+.sp-artist__name {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--spotify-white);
+  text-align: center;
+}
+
+/* Responsive — hide sidebar on small screens */
+@media (max-width: 699px) {
+  .sp-sidebar {
+    display: none;
+  }
+
+  .sp-topbar__right .sp-topbar__link,
+  .sp-topbar__divider {
+    display: none;
+  }
+
+  .sp-card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+
+  .sp-artist-grid {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  }
+
+  .sp-artist__avatar {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Consent Banner
+   -------------------------------------------------------------------------- */
+.consent-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 900;
+  background-color: var(--spotify-surface);
+  border-top: 1px solid var(--spotify-border);
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.5);
+}
+
+.consent-banner__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--sp-lg) var(--sp-xl);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-xl);
+}
+
+.consent-banner__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.consent-banner__heading {
+  margin: 0 0 var(--sp-xs);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--spotify-white);
+}
+
+.consent-banner__description {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--spotify-text-sub);
+  line-height: 1.5;
+}
+
+.consent-banner__actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--sp-sm);
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Banner Buttons
+   -------------------------------------------------------------------------- */
+.banner-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem var(--sp-lg);
+  font-family: var(--font);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  min-height: 44px;
+  transition: background-color var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+}
+
+/* Primary — green fill (Accept Cookies) */
+.banner-btn--primary {
+  background-color: var(--spotify-green);
+  color: var(--spotify-black);
+  border: 2px solid var(--spotify-green);
+}
+
+.banner-btn--primary:hover {
+  background-color: var(--spotify-green-hover);
+  border-color: var(--spotify-green-hover);
+}
+
+.banner-btn--primary:focus-visible {
+  outline: 3px solid var(--spotify-green);
+  outline-offset: 3px;
+  background-color: var(--spotify-green-focus);
+  border-color: var(--spotify-green-focus);
+}
+
+/* Secondary — green fill (Reject All) */
+.banner-btn--secondary {
+  background-color: var(--spotify-green);
+  color: var(--spotify-black);
+  border: 2px solid var(--spotify-green);
+}
+
+.banner-btn--secondary:hover {
+  background-color: var(--spotify-green-hover);
+  border-color: var(--spotify-green-hover);
+}
+
+.banner-btn--secondary:focus-visible {
+  outline: 3px solid var(--spotify-green);
+  outline-offset: 3px;
+  background-color: var(--spotify-green-focus);
+  border-color: var(--spotify-green-focus);
+}
+
+/* Tertiary — green fill (Cookie Settings) */
+.banner-btn--tertiary {
+  background-color: var(--spotify-green);
+  color: var(--spotify-black);
+  border: 2px solid var(--spotify-green);
+}
+
+.banner-btn--tertiary:hover {
+  background-color: var(--spotify-green-hover);
+  border-color: var(--spotify-green-hover);
+}
+
+.banner-btn--tertiary:focus-visible {
+  outline: 3px solid var(--spotify-green);
+  outline-offset: 3px;
+  background-color: var(--spotify-green-focus);
+  border-color: var(--spotify-green-focus);
+}
+
+/* --------------------------------------------------------------------------
+   Preferences Modal — Backdrop + Dialog
+   -------------------------------------------------------------------------- */
+.preferences-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-md);
+}
+
+.preferences-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+}
+
+.preferences-modal__dialog {
+  position: relative;
+  z-index: 1;
+  background-color: var(--spotify-surface);
+  border-radius: var(--r-lg);
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: var(--sp-xl);
+  box-shadow: 0 8px 48px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-lg);
+}
+
+/* Scrollbar styling for dark theme */
+.preferences-modal__dialog::-webkit-scrollbar {
+  width: 6px;
+}
+
+.preferences-modal__dialog::-webkit-scrollbar-track {
+  background: var(--spotify-surface);
+}
+
+.preferences-modal__dialog::-webkit-scrollbar-thumb {
+  background: var(--spotify-border);
+  border-radius: 3px;
+}
+
+.preferences-modal__heading {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--spotify-white);
+}
+
+.preferences-modal__intro {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--spotify-text-sub);
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   Cookie Category Items
+   -------------------------------------------------------------------------- */
+.preferences-modal__categories {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-sm);
+}
+
+.category-item {
+  background-color: var(--spotify-surface-alt);
+  border-radius: var(--r-md);
+  padding: var(--sp-md) var(--sp-lg);
+  border: 1px solid var(--spotify-border);
+}
+
+.category-item--always-active {
+  border-color: var(--spotify-green);
+}
+
+.category-item__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-md);
+  margin-bottom: var(--sp-sm);
+}
+
+.category-item__name {
+  margin: 0;
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--spotify-white);
+}
+
+.category-item__description {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--spotify-text-sub);
+  line-height: 1.5;
+}
+
+/* "Always Active" label */
+.always-active-label {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--spotify-green);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Toggle Control
+   -------------------------------------------------------------------------- */
+.toggle-control {
+  position: relative;
+  width: var(--toggle-width);
+  height: var(--toggle-height);
+  padding: 0;
+  border: none;
+  border-radius: calc(var(--toggle-height) / 2);
+  background-color: var(--toggle-off-bg);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--t-normal);
+}
+
+.toggle-control[aria-checked="true"] {
+  background-color: var(--toggle-on-bg);
+}
+
+.toggle-control__knob {
+  position: absolute;
+  top: calc((var(--toggle-height) - var(--toggle-knob-sz)) / 2);
+  left: calc((var(--toggle-height) - var(--toggle-knob-sz)) / 2);
+  width: var(--toggle-knob-sz);
+  height: var(--toggle-knob-sz);
+  border-radius: 50%;
+  background-color: var(--toggle-knob);
+  transition: transform var(--t-normal);
+  pointer-events: none;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.toggle-control[aria-checked="true"] .toggle-control__knob {
+  transform: translateX(calc(var(--toggle-width) - var(--toggle-height)));
+}
+
+.toggle-control:focus-visible {
+  outline: 3px solid var(--spotify-green);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   Modal Action Buttons
+   -------------------------------------------------------------------------- */
+.preferences-modal__actions {
+  display: flex;
+  flex-direction: row;
+  gap: var(--sp-sm);
+  padding-top: var(--sp-sm);
+  border-top: 1px solid var(--spotify-border);
+}
+
+.modal-btn {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem var(--sp-lg);
+  font-family: var(--font);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  min-height: 48px;
+  transition: background-color var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+}
+
+/* Primary — green fill (Confirm My Choices) */
+.modal-btn--primary {
+  background-color: var(--spotify-green);
+  color: var(--spotify-black);
+  border: 2px solid var(--spotify-green);
+}
+
+.modal-btn--primary:hover {
+  background-color: var(--spotify-green-hover);
+  border-color: var(--spotify-green-hover);
+}
+
+.modal-btn--primary:focus-visible {
+  outline: 3px solid var(--spotify-green);
+  outline-offset: 3px;
+  background-color: var(--spotify-green-focus);
+  border-color: var(--spotify-green-focus);
+}
+
+/* Secondary — green fill (Reject All) */
+.modal-btn--secondary {
+  background-color: var(--spotify-green);
+  color: var(--spotify-black);
+  border: 2px solid var(--spotify-green);
+}
+
+.modal-btn--secondary:hover {
+  background-color: var(--spotify-green-hover);
+  border-color: var(--spotify-green-hover);
+}
+
+.modal-btn--secondary:focus-visible {
+  outline: 3px solid var(--spotify-green);
+  outline-offset: 3px;
+  background-color: var(--spotify-green-focus);
+  border-color: var(--spotify-green-focus);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive — below 700px
+   -------------------------------------------------------------------------- */
+@media (max-width: 699px) {
+  .consent-banner__inner {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--sp-md);
+    gap: var(--sp-md);
+  }
+
+  .consent-banner__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .banner-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .preferences-modal__dialog {
+    padding: var(--sp-lg);
+    max-height: 95vh;
+  }
+
+  .preferences-modal__actions {
+    flex-direction: column;
+  }
+
+  .modal-btn {
+    width: 100%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Responsive — 700px and above
+   -------------------------------------------------------------------------- */
+@media (min-width: 700px) {
+  .consent-banner__actions {
+    flex-direction: row;
+  }
+
+  .preferences-modal__actions {
+    flex-direction: row;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   Privacy Settings Footer
+   -------------------------------------------------------------------------- */
+.privacy-settings-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 850;
+  display: flex;
+  justify-content: center;
+  padding: var(--sp-sm) var(--sp-md);
+  background-color: var(--spotify-dark);
+  border-top: 1px solid var(--spotify-border);
+}
+
+.privacy-settings-btn {
+  padding: var(--sp-sm) var(--sp-lg);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  font-family: var(--font);
+  border: 1px solid var(--spotify-border);
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  background-color: transparent;
+  color: var(--spotify-text-sub);
+  transition: color var(--t-fast), border-color var(--t-fast);
+  min-height: 36px;
+}
+
+.privacy-settings-btn:hover {
+  color: var(--spotify-white);
+  border-color: var(--spotify-white);
+}
+
+.privacy-settings-btn:focus-visible {
+  outline: 3px solid var(--spotify-green);
+  outline-offset: 3px;
+}

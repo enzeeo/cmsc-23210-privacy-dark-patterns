@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zalando Privacy Consent</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- Zalando Landing Page Background -->
+  <header class="zalando-header">
+    <div class="header-top-bar">
+      <span>Help and contact</span>
+      <span>Free standard delivery over €25*</span>
+      <span>30-day return policy</span>
+      <span>Gift Cards</span>
+    </div>
+    <nav class="header-nav">
+      <div class="nav-links">
+        <a href="#" class="nav-link"><strong>Women</strong></a>
+        <a href="#" class="nav-link"><strong>Men</strong></a>
+        <a href="#" class="nav-link"><strong>Kids</strong></a>
+      </div>
+      <div class="nav-logo">
+        <svg width="120" height="24" viewBox="0 0 120 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="20" y="18" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="700"
+            fill="#1a1a1a">zalando</text>
+          <polygon points="5,6 15,12 5,18" fill="#FF6900" />
+        </svg>
+      </div>
+      <div class="nav-actions">
+        <span class="nav-icon">🌐</span>
+        <span class="nav-icon">👤</span>
+        <span class="nav-icon">♡</span>
+        <span class="nav-icon">🛒</span>
+      </div>
+    </nav>
+    <div class="header-categories">
+      <a href="#">NEW IN</a>
+      <a href="#">Clothing</a>
+      <a href="#">Shoes</a>
+      <a href="#">Streetwear</a>
+      <a href="#">Accessories</a>
+      <a href="#">Designer & luxury</a>
+      <a href="#">Sports</a>
+      <a href="#">Beauty</a>
+      <a href="#">Brands</a>
+    </div>
+  </header>
+
+  <main class="zalando-hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-icons">👁 ✿ ⊞</div>
+        <h1>Let's get you started</h1>
+        <p class="hero-subtitle">To find more brands that match your style</p>
+        <div class="hero-cta">
+          <p>Where would you like to start?</p>
+          <div class="hero-buttons">
+            <button type="button" class="hero-btn">Women</button>
+            <button type="button" class="hero-btn">Men</button>
+            <button type="button" class="hero-btn">Kids</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Privacy Settings Footer Link (shown after consent is given) -->
+  <footer id="privacy-settings-footer" class="privacy-settings-footer hidden">
+    <button id="btn-privacy-settings" class="privacy-settings-btn" aria-label="Manage privacy settings">Privacy
+      Settings</button>
+  </footer>
+
+  <!-- Consent Banner -->
+  <section id="consent-banner" class="hidden" role="region" aria-label="Cookie consent notification">
+    <h2>We'll tailor your experience</h2>
+    <p>Zalando, Lounge by Zalando, and Outlets (referred to as "we"), use cookies and other technologies to keep our
+      websites reliable and secure, to measure their performance, and to deliver a personalised shopping experience and
+      personalised advertising. To do this, we collect information about users, their behaviour, and their devices.</p>
+    <p class="banner-detail">If you select "<strong>Accept all</strong>", you accept this and agree that we share this
+      information with third
+      parties, such as our marketing partners. If you select "<strong>Only essential</strong>" we will use only the
+      essential cookies and
+      you will not receive any personalised ads. Select "<strong>Set preferences</strong>" for further details and to
+      manage your options.</p>
+    <div class="banner-buttons">
+      <button id="btn-only-necessary" type="button">Only essential</button>
+      <button id="btn-configure" type="button">Set preferences</button>
+      <button id="btn-accept-all" type="button">Accept all</button>
+    </div>
+  </section>
+
+  <!-- Preferences Modal -->
+  <div id="consent-modal-overlay" class="hidden">
+    <div id="consent-modal" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+      <h2 id="modal-heading">Cookie Preferences</h2>
+      <p>We use cookies to enhance your browsing experience. You can manage your cookie preferences below. Non-essential
+        cookies are disabled by default and require your explicit consent to activate.</p>
+
+      <!-- Non-Essential Cookies Section -->
+      <div class="modal-section non-essential-section">
+        <h3 class="section-heading">Non-Essential Cookies</h3>
+
+        <div class="category-row">
+          <div class="category-info">
+            <h4>Performance &amp; Analytics</h4>
+            <p>These cookies help us understand how visitors interact with our website by collecting and reporting
+              information anonymously, allowing us to improve site performance.</p>
+          </div>
+          <button id="toggle-performance" type="button" role="switch" aria-checked="false"
+            aria-label="Performance & Analytics" class="toggle-switch">
+            <span class="toggle-slider"></span>
+          </button>
+        </div>
+
+        <div class="category-row">
+          <div class="category-info">
+            <h4>Marketing &amp; Advertising</h4>
+            <p>These cookies are used to deliver advertisements that are relevant to you and your interests, and to
+              measure the effectiveness of advertising campaigns.</p>
+          </div>
+          <button id="toggle-marketing" type="button" role="switch" aria-checked="false"
+            aria-label="Marketing & Advertising" class="toggle-switch">
+            <span class="toggle-slider"></span>
+          </button>
+        </div>
+
+        <div class="category-row">
+          <div class="category-info">
+            <h4>Personalisation</h4>
+            <p>These cookies allow us to remember your preferences and tailor content and recommendations to your
+              interests, providing a more personalised shopping experience.</p>
+          </div>
+          <button id="toggle-personalisation" type="button" role="switch" aria-checked="false"
+            aria-label="Personalisation" class="toggle-switch">
+            <span class="toggle-slider"></span>
+          </button>
+        </div>
+
+        <div class="category-row">
+          <div class="category-info">
+            <h4>Social Media</h4>
+            <p>These cookies enable sharing content on social media platforms and may track your browsing activity
+              across other websites to build a profile of your interests.</p>
+          </div>
+          <button id="toggle-social" type="button" role="switch" aria-checked="false" aria-label="Social Media"
+            class="toggle-switch">
+            <span class="toggle-slider"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <hr class="section-divider">
+
+      <!-- Essential Cookies Section -->
+      <div class="modal-section essential-section">
+        <h3 class="section-heading">Essential Cookies</h3>
+
+        <div class="category-row">
+          <div class="category-info">
+            <h4>Strictly Necessary</h4>
+            <p>These cookies are required for the website to function properly. They enable core features such
+              as security, session management, and accessibility preferences.</p>
+          </div>
+          <div class="lock-icon-container">
+            <svg class="lock-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2" />
+              <path d="M8 11V7a4 4 0 1 1 8 0v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <span class="always-on-label">Always active</span>
+          </div>
+        </div>
+
+        <div class="category-row">
+          <div class="category-info">
+            <h4>Authentication &amp; Security</h4>
+            <p>These cookies manage your login session, protect against fraud, and ensure secure transactions
+              throughout your visit.</p>
+          </div>
+          <div class="lock-icon-container">
+            <svg class="lock-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2" />
+              <path d="M8 11V7a4 4 0 1 1 8 0v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <span class="always-on-label">Always active</span>
+          </div>
+        </div>
+
+        <div class="category-row">
+          <div class="category-info">
+            <h4>Infrastructure &amp; Load Balancing</h4>
+            <p>These cookies ensure the website loads correctly by distributing traffic across servers and
+              maintaining stable connections during your session.</p>
+          </div>
+          <div class="lock-icon-container">
+            <svg class="lock-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2" />
+              <path d="M8 11V7a4 4 0 1 1 8 0v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <span class="always-on-label">Always active</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Action Buttons -->
+      <div class="modal-buttons">
+        <button id="btn-modal-only-necessary" type="button">Only essential</button>
+        <button id="btn-save-settings" type="button">Save Settings</button>
+        <button id="btn-modal-accept-all" type="button">Accept all</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="consent.js"></script>
+</body>
+
+</html>

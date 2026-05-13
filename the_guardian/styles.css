@@ -1,0 +1,677 @@
+/* ==========================================================================
+   Privacy Consent UI - The Guardian Style
+   WCAG 2.1 AA compliant color contrast ratios
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   CSS Custom Properties
+   -------------------------------------------------------------------------- */
+:root {
+  /* Guardian brand colors */
+  --guardian-blue: #052962;
+  --guardian-blue-dark: #041f4a;
+  --guardian-yellow: #ffe500;
+  --guardian-red: #c70000;
+  --guardian-sport: #0084c6;
+
+  /* Colors - all combinations meet WCAG 2.1 AA contrast ratio (4.5:1 for text) */
+  --color-primary: #1a1a1a;
+  --color-background: #ffffff;
+  --color-surface: #f6f6f6;
+  --color-text: #1a1a1a;
+  --color-text-secondary: #4a4a4a;
+  --color-border: #dcdcdc;
+
+  /* Button colors - same background for all action buttons (no visual bias) */
+  --color-btn-bg: #052962;
+  --color-btn-text: #ffffff;
+  --color-btn-hover: #041f4a;
+  --color-btn-focus: #031639;
+
+  /* Toggle colors */
+  --color-toggle-off-bg: #6b6b6b;
+  --color-toggle-on-bg: #2e7d32;
+  --color-toggle-knob: #ffffff;
+
+  /* Overlay */
+  --color-overlay: rgba(0, 0, 0, 0.5);
+
+  /* Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+
+  /* Typography */
+  --font-family: "Guardian Egyptian Web", Georgia, serif;
+  --font-family-sans: "Guardian Text Sans Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-family-headline: "Guardian Titlepiece", Georgia, serif;
+  --font-size-base: 1rem;
+  --font-size-sm: 0.875rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-xxl: 2rem;
+
+  /* Border radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+}
+
+/* --------------------------------------------------------------------------
+   Base / Reset
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  background-color: var(--color-background);
+  line-height: 1.5;
+}
+
+a {
+  color: var(--guardian-blue);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   Utility: Hidden state
+   -------------------------------------------------------------------------- */
+.hidden {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Guardian Header
+   -------------------------------------------------------------------------- */
+.guardian-header {
+  background-color: var(--guardian-blue);
+  color: #ffffff;
+}
+
+.guardian-header__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.guardian-logo-text {
+  font-family: var(--font-family-headline);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+}
+
+.guardian-header__actions {
+  display: flex;
+  gap: var(--spacing-md);
+  align-items: center;
+}
+
+.header-link {
+  color: #ffffff;
+  font-size: var(--font-size-sm);
+  text-decoration: none;
+  opacity: 0.9;
+}
+
+.header-link:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+/* Navigation */
+.guardian-nav {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+}
+
+.guardian-nav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0;
+}
+
+.guardian-nav__item a {
+  display: block;
+  padding: var(--spacing-sm) var(--spacing-md);
+  color: #ffffff;
+  font-size: var(--font-size-lg);
+  font-family: var(--font-family);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+
+.guardian-nav__item--active a {
+  border-bottom-color: var(--guardian-yellow);
+}
+
+.guardian-nav__item a:hover {
+  border-bottom-color: var(--guardian-yellow);
+  text-decoration: none;
+}
+
+/* Sub-navigation */
+.guardian-subnav {
+  background-color: var(--guardian-blue-dark);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  display: flex;
+  gap: var(--spacing-md);
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.subnav-link {
+  color: #ffffff;
+  font-size: var(--font-size-sm);
+  text-decoration: none;
+  opacity: 0.85;
+}
+
+.subnav-link:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   News Content
+   -------------------------------------------------------------------------- */
+.news-page {
+  min-height: 100vh;
+  padding-bottom: 0;
+}
+
+.news-content {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: var(--spacing-lg);
+  padding-bottom: 500px;
+  /* Space for the banner */
+}
+
+.news-section {
+  margin-bottom: var(--spacing-xl);
+  border-top: 1px solid var(--guardian-blue);
+  padding-top: var(--spacing-md);
+}
+
+.news-section--opinion {
+  border-top-color: var(--guardian-red);
+}
+
+.section-label {
+  font-family: var(--font-family);
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0 0 var(--spacing-md);
+}
+
+/* News Grid */
+.news-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--spacing-lg);
+}
+
+.news-card {
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--spacing-sm);
+}
+
+.news-card--lead {
+  border-top: none;
+}
+
+.news-card__image {
+  width: 100%;
+  background-color: #e0e0e0;
+  border-radius: var(--radius-sm);
+}
+
+.news-card__image--lead {
+  height: 300px;
+  margin-bottom: var(--spacing-md);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.news-card__image--small {
+  width: 120px;
+  height: 80px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.news-card__body {
+  flex: 1;
+}
+
+.news-card__kicker {
+  display: block;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--guardian-red);
+  margin-bottom: var(--spacing-xs);
+}
+
+.news-card__headline {
+  font-family: var(--font-family);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0 0 var(--spacing-sm);
+  line-height: 1.3;
+}
+
+.news-card__headline--lead {
+  font-size: var(--font-size-xxl);
+}
+
+.news-card__standfirst {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  margin: 0 0 var(--spacing-sm);
+  line-height: 1.5;
+}
+
+.news-card__time {
+  font-size: var(--font-size-sm);
+  color: #707070;
+}
+
+/* Sidebar stories */
+.news-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.news-card--compact .news-card__headline {
+  font-size: var(--font-size-base);
+}
+
+/* Row layout */
+.news-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.news-card--row {
+  display: flex;
+  gap: var(--spacing-md);
+  align-items: flex-start;
+}
+
+.news-card--row .news-card__headline {
+  font-size: var(--font-size-base);
+}
+
+/* Opinion cards */
+.news-card--opinion {
+  background-color: #fef9e8;
+  padding: var(--spacing-md);
+  border-top: 2px solid var(--guardian-red);
+}
+
+/* --------------------------------------------------------------------------
+   Consent Banner (centered overlay - Guardian style)
+   -------------------------------------------------------------------------- */
+.consent-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-overlay);
+}
+
+.consent-banner__content {
+  background-color: var(--color-background);
+  max-width: 620px;
+  width: 90%;
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.3);
+}
+
+.consent-banner__title {
+  font-family: var(--font-family);
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0 0 var(--spacing-md);
+}
+
+.consent-banner__description {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  margin: 0 0 var(--spacing-lg);
+  line-height: 1.6;
+}
+
+.consent-banner__buttons {
+  display: flex;
+  flex-direction: row;
+  gap: var(--spacing-sm);
+}
+
+.consent-banner-btn {
+  flex: 1 1 0;
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  background-color: var(--color-btn-bg);
+  color: var(--color-btn-text);
+  transition: background-color var(--transition-fast);
+  text-align: center;
+  min-height: 44px;
+}
+
+.consent-banner-btn:hover {
+  background-color: var(--color-btn-hover);
+}
+
+.consent-banner-btn:focus-visible {
+  outline: 3px solid var(--guardian-yellow);
+  outline-offset: 2px;
+  background-color: var(--color-btn-focus);
+}
+
+/* --------------------------------------------------------------------------
+   Settings Page
+   -------------------------------------------------------------------------- */
+.settings-page {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-background);
+  overflow-y: auto;
+}
+
+.settings-page__content {
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--spacing-xl);
+  padding-bottom: 120px;
+  /* space for action bar */
+}
+
+.settings-page__content h2 {
+  margin: 0 0 var(--spacing-lg);
+  font-size: var(--font-size-xl);
+  font-family: var(--font-family);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* Categories list */
+.settings-page__categories {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* Individual category item */
+.category-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.category-item__info {
+  flex: 1;
+}
+
+.category-item__name {
+  margin: 0 0 var(--spacing-xs);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.category-item__description {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+}
+
+/* --------------------------------------------------------------------------
+   Toggle Control
+   -------------------------------------------------------------------------- */
+.toggle-control {
+  position: relative;
+  width: 52px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 14px;
+  background-color: var(--color-toggle-off-bg);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--transition-normal);
+}
+
+.toggle-control[aria-checked="true"] {
+  background-color: var(--color-toggle-on-bg);
+}
+
+.toggle-control__slider {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: var(--color-toggle-knob);
+  transition: transform var(--transition-normal);
+  pointer-events: none;
+}
+
+.toggle-control[aria-checked="true"] .toggle-control__slider {
+  transform: translateX(24px);
+}
+
+.toggle-control:focus-visible {
+  outline: 3px solid var(--guardian-blue);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Action Bar
+   -------------------------------------------------------------------------- */
+.settings-page__action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: row;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  background-color: var(--color-background);
+  border-top: 1px solid var(--color-border);
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
+  z-index: 1001;
+}
+
+/* Action bar buttons - same background color (no visual bias) */
+.action-btn {
+  flex: 1 1 0;
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  background-color: var(--color-btn-bg);
+  color: var(--color-btn-text);
+  transition: background-color var(--transition-fast);
+  text-align: center;
+  min-height: 44px;
+}
+
+.action-btn:hover {
+  background-color: var(--color-btn-hover);
+}
+
+.action-btn:focus-visible {
+  outline: 3px solid var(--guardian-yellow);
+  outline-offset: 2px;
+  background-color: var(--color-btn-focus);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+
+/* Below 600px: stack buttons vertically */
+@media (max-width: 599px) {
+  .guardian-header__actions {
+    display: none;
+  }
+
+  .guardian-nav__list {
+    overflow-x: auto;
+  }
+
+  .guardian-subnav {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .news-card__image--lead {
+    height: 180px;
+  }
+
+  .news-row {
+    grid-template-columns: 1fr;
+  }
+
+  .consent-banner__buttons {
+    flex-direction: column;
+  }
+
+  .consent-banner-btn {
+    width: 100%;
+  }
+
+  .settings-page__action-bar {
+    flex-direction: column;
+  }
+
+  .action-btn {
+    width: 100%;
+  }
+
+  .settings-page__content {
+    padding: var(--spacing-md);
+    padding-bottom: 200px;
+    /* more space for stacked action bar */
+  }
+}
+
+/* 600px and above: horizontal buttons at equal width */
+@media (min-width: 600px) {
+  .consent-banner__buttons {
+    flex-direction: row;
+  }
+
+  .consent-banner-btn {
+    flex: 1 1 0;
+  }
+
+  .settings-page__action-bar {
+    flex-direction: row;
+  }
+
+  .action-btn {
+    flex: 1 1 0;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   Privacy Settings Footer
+   -------------------------------------------------------------------------- */
+.privacy-settings-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 900;
+  display: flex;
+  justify-content: center;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+.privacy-settings-btn {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  font-family: var(--font-family-sans);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  transition: background-color var(--transition-fast);
+  min-height: 36px;
+}
+
+.privacy-settings-btn:hover {
+  background-color: var(--color-surface);
+  border-color: var(--guardian-blue);
+}
+
+.privacy-settings-btn:focus-visible {
+  outline: 3px solid var(--guardian-blue);
+  outline-offset: 2px;
+}

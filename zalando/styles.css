@@ -1,0 +1,726 @@
+/* ==========================================================================
+   Zalando Privacy Consent UI — Styles
+   Light-themed, Zalando-inspired, clean minimal aesthetic
+   No dark patterns: all buttons have equal visual weight
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   CSS Custom Properties
+   -------------------------------------------------------------------------- */
+:root {
+  /* Colors */
+  --z-white: #ffffff;
+  --z-bg: #ffffff;
+  --z-text: #1a1a1a;
+  --z-text-secondary: #6b6b6b;
+  --z-border: #1a1a1a;
+  --z-border-light: #e0e0e0;
+  --z-accent: #FF6900;
+  --z-toggle-off: #cccccc;
+  --z-backdrop: rgba(0, 0, 0, 0.5);
+  --z-shadow: rgba(0, 0, 0, 0.1);
+  --z-pink: #e91e8c;
+  --z-pink-bg: #f0168c;
+
+  /* Typography */
+  --z-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --z-fs-sm: 0.875rem;
+  --z-fs-md: 1rem;
+  --z-fs-lg: 1.125rem;
+  --z-fs-xl: 1.375rem;
+
+  /* Spacing */
+  --z-sp-xs: 0.25rem;
+  --z-sp-sm: 0.5rem;
+  --z-sp-md: 1rem;
+  --z-sp-lg: 1.5rem;
+  --z-sp-xl: 2rem;
+  --z-sp-2xl: 2.5rem;
+
+  /* Button */
+  --z-btn-padding: 0.75rem 1.5rem;
+  --z-btn-font-size: 0.875rem;
+  --z-btn-font-weight: 600;
+  --z-btn-min-height: 44px;
+  --z-btn-border-radius: 4px;
+
+  /* Toggle */
+  --z-toggle-width: 52px;
+  --z-toggle-height: 28px;
+  --z-toggle-knob-size: 22px;
+
+  /* Transitions */
+  --z-transition: 200ms ease;
+}
+
+/* --------------------------------------------------------------------------
+   Base / Reset
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--z-font);
+  font-size: var(--z-fs-md);
+  color: var(--z-text);
+  background-color: #f5f5f5;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --------------------------------------------------------------------------
+   Utility Classes
+   -------------------------------------------------------------------------- */
+.hidden {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Zalando Header
+   -------------------------------------------------------------------------- */
+.zalando-header {
+  background-color: var(--z-white);
+  border-bottom: 1px solid var(--z-border-light);
+}
+
+.header-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 2rem;
+  font-size: 0.75rem;
+  color: var(--z-text);
+  border-bottom: 1px solid var(--z-border-light);
+}
+
+.header-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 2rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--z-text);
+  font-size: 0.9rem;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 1rem;
+  font-size: 1.2rem;
+}
+
+.nav-icon {
+  cursor: pointer;
+}
+
+.header-categories {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0.5rem 2rem 0.75rem;
+  font-size: 0.8rem;
+  overflow-x: auto;
+}
+
+.header-categories a {
+  text-decoration: none;
+  color: var(--z-text);
+  white-space: nowrap;
+}
+
+.header-categories a:hover {
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   Zalando Hero Section (Pink background like the real site)
+   -------------------------------------------------------------------------- */
+.zalando-hero {
+  background-color: var(--z-pink-bg);
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+}
+
+.hero-content {
+  text-align: center;
+  color: var(--z-white);
+  max-width: 600px;
+}
+
+.hero-icons {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  letter-spacing: 0.5rem;
+}
+
+.hero-text h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--z-white);
+}
+
+.hero-subtitle {
+  margin: 0 0 2rem;
+  font-size: 1.1rem;
+  color: var(--z-white);
+  opacity: 0.9;
+}
+
+.hero-cta p {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  color: var(--z-white);
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.hero-btn {
+  padding: 0.75rem 2.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: var(--z-font);
+  background-color: var(--z-white);
+  color: var(--z-text);
+  border: 1px solid var(--z-white);
+  border-radius: 4px;
+  cursor: pointer;
+  min-width: 120px;
+  transition: background-color var(--z-transition), transform var(--z-transition);
+}
+
+.hero-btn:hover {
+  background-color: #f0f0f0;
+  transform: translateY(-1px);
+}
+
+.hero-btn:focus-visible {
+  outline: 2px solid var(--z-white);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Consent Banner
+   Fixed bottom, above all content
+   -------------------------------------------------------------------------- */
+#consent-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  background-color: var(--z-white);
+  padding: var(--z-sp-xl) var(--z-sp-2xl);
+  box-shadow: 0 -2px 12px var(--z-shadow);
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+#consent-banner h2 {
+  margin: 0 0 var(--z-sp-sm);
+  font-size: var(--z-fs-xl);
+  font-weight: 700;
+  color: var(--z-text);
+}
+
+#consent-banner p {
+  margin: 0 0 var(--z-sp-sm);
+  font-size: var(--z-fs-sm);
+  color: var(--z-text-secondary);
+  line-height: 1.6;
+  max-width: 860px;
+}
+
+#consent-banner .banner-detail {
+  margin-bottom: var(--z-sp-lg);
+}
+
+/* --------------------------------------------------------------------------
+   Banner Buttons
+   All buttons have equal visual weight — no dark patterns
+   -------------------------------------------------------------------------- */
+.banner-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--z-sp-md);
+}
+
+.banner-buttons button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--z-btn-min-height);
+  min-width: 180px;
+  padding: var(--z-btn-padding);
+  font-family: var(--z-font);
+  font-size: var(--z-btn-font-size);
+  font-weight: var(--z-btn-font-weight);
+  color: var(--z-text);
+  background-color: var(--z-white);
+  border: 1px solid var(--z-border);
+  border-radius: var(--z-btn-border-radius);
+  cursor: pointer;
+  transition: background-color var(--z-transition), border-color var(--z-transition);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.banner-buttons button:hover {
+  background-color: #f5f5f5;
+}
+
+.banner-buttons button:focus-visible {
+  outline: 2px solid var(--z-accent);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Modal Overlay
+   -------------------------------------------------------------------------- */
+#consent-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--z-backdrop);
+  padding: var(--z-sp-md);
+}
+
+/* --------------------------------------------------------------------------
+   Modal Dialog
+   -------------------------------------------------------------------------- */
+#consent-modal {
+  position: relative;
+  background-color: var(--z-white);
+  border-radius: 8px;
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: var(--z-sp-2xl);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+#consent-modal h2 {
+  margin: 0 0 var(--z-sp-sm);
+  font-size: var(--z-fs-xl);
+  font-weight: 700;
+  color: var(--z-text);
+}
+
+#consent-modal>p {
+  margin: 0 0 var(--z-sp-xl);
+  font-size: var(--z-fs-sm);
+  color: var(--z-text-secondary);
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   Modal Sections
+   -------------------------------------------------------------------------- */
+.modal-section {
+  margin-bottom: var(--z-sp-lg);
+}
+
+.non-essential-section {
+  padding-bottom: var(--z-sp-sm);
+}
+
+.essential-section {
+  padding-top: var(--z-sp-sm);
+}
+
+/* Section Headings */
+.section-heading {
+  margin: 0 0 var(--z-sp-md);
+  font-size: var(--z-fs-lg);
+  font-weight: 700;
+  color: var(--z-text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding-bottom: var(--z-sp-sm);
+  border-bottom: 2px solid var(--z-text);
+}
+
+/* --------------------------------------------------------------------------
+   Section Divider
+   -------------------------------------------------------------------------- */
+.section-divider {
+  border: none;
+  border-top: 1px solid var(--z-border-light);
+  margin: var(--z-sp-lg) 0;
+}
+
+/* --------------------------------------------------------------------------
+   Category Rows
+   -------------------------------------------------------------------------- */
+.category-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--z-sp-lg);
+  padding: var(--z-sp-md) 0;
+}
+
+.category-row+.category-row {
+  border-top: 1px solid #f0f0f0;
+}
+
+.category-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.category-info h3 {
+  margin: 0 0 var(--z-sp-xs);
+  font-size: var(--z-fs-md);
+  font-weight: 600;
+  color: var(--z-text);
+}
+
+.category-info h4 {
+  margin: 0 0 var(--z-sp-xs);
+  font-size: var(--z-fs-md);
+  font-weight: 600;
+  color: var(--z-text);
+}
+
+.category-info p {
+  margin: 0;
+  font-size: var(--z-fs-sm);
+  color: var(--z-text-secondary);
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   Toggle Switch
+   -------------------------------------------------------------------------- */
+.toggle-switch {
+  position: relative;
+  width: var(--z-toggle-width);
+  height: var(--z-toggle-height);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toggle-switch::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: var(--z-toggle-width);
+  height: var(--z-toggle-height);
+  border-radius: calc(var(--z-toggle-height) / 2);
+  background-color: var(--z-toggle-off);
+  transition: background-color var(--z-transition);
+}
+
+.toggle-switch[aria-checked="true"]::before {
+  background-color: var(--z-accent);
+}
+
+.toggle-switch[aria-checked="false"]::before {
+  background-color: var(--z-toggle-off);
+}
+
+.toggle-slider {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: var(--z-toggle-width);
+  height: var(--z-toggle-height);
+  pointer-events: none;
+}
+
+.toggle-slider::after {
+  content: "";
+  position: absolute;
+  top: calc((var(--z-toggle-height) - var(--z-toggle-knob-size)) / 2);
+  left: calc((var(--z-toggle-height) - var(--z-toggle-knob-size)) / 2);
+  width: var(--z-toggle-knob-size);
+  height: var(--z-toggle-knob-size);
+  border-radius: 50%;
+  background-color: var(--z-white);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: transform var(--z-transition);
+}
+
+.toggle-switch[aria-checked="true"] .toggle-slider::after {
+  transform: translateX(calc(var(--z-toggle-width) - var(--z-toggle-height)));
+}
+
+.toggle-switch:focus-visible {
+  outline: 2px solid var(--z-accent);
+  outline-offset: 2px;
+  border-radius: calc(var(--z-toggle-height) / 2);
+}
+
+/* --------------------------------------------------------------------------
+   Lock Icon & Always Active Label
+   -------------------------------------------------------------------------- */
+.lock-icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+
+.lock-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--z-text-secondary);
+}
+
+.always-on-label {
+  font-size: 0.75rem;
+  color: var(--z-text-secondary);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Modal Buttons
+   All buttons have equal visual weight — no dark patterns
+   -------------------------------------------------------------------------- */
+.modal-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--z-sp-md);
+  margin-top: var(--z-sp-xl);
+  padding-top: var(--z-sp-lg);
+  border-top: 1px solid var(--z-border-light);
+}
+
+.modal-buttons button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--z-btn-min-height);
+  min-width: 150px;
+  padding: var(--z-btn-padding);
+  font-family: var(--z-font);
+  font-size: var(--z-btn-font-size);
+  font-weight: var(--z-btn-font-weight);
+  color: var(--z-text);
+  background-color: var(--z-white);
+  border: 1px solid var(--z-border);
+  border-radius: var(--z-btn-border-radius);
+  cursor: pointer;
+  transition: background-color var(--z-transition), border-color var(--z-transition);
+  text-align: center;
+  white-space: nowrap;
+  flex: 1 1 0;
+}
+
+.modal-buttons button:hover {
+  background-color: #f5f5f5;
+}
+
+.modal-buttons button:focus-visible {
+  outline: 2px solid var(--z-accent);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Error States
+   -------------------------------------------------------------------------- */
+.consent-error,
+.banner-error-message {
+  color: #d32f2f;
+  font-size: var(--z-fs-sm);
+  margin-top: var(--z-sp-sm);
+  padding: var(--z-sp-sm) var(--z-sp-md);
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: var(--z-btn-border-radius);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Layout
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+  .header-top-bar {
+    display: none;
+  }
+
+  .header-categories {
+    padding: 0.5rem 1rem;
+    gap: 1rem;
+  }
+
+  .header-nav {
+    padding: 0.5rem 1rem;
+  }
+
+  .zalando-hero {
+    min-height: 300px;
+    padding: 2rem 1rem;
+  }
+
+  .hero-text h1 {
+    font-size: 1.5rem;
+  }
+
+  #consent-banner {
+    padding: var(--z-sp-lg) var(--z-sp-md);
+  }
+
+  .banner-buttons {
+    flex-direction: column;
+  }
+
+  .banner-buttons button {
+    width: 100%;
+    min-width: unset;
+  }
+
+  #consent-modal {
+    padding: var(--z-sp-lg);
+    max-height: 95vh;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .modal-buttons {
+    flex-direction: column;
+  }
+
+  .modal-buttons button {
+    width: 100%;
+    min-width: unset;
+  }
+
+  .category-row {
+    gap: var(--z-sp-md);
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .header-top-bar {
+    font-size: 0.65rem;
+    padding: 0.5rem 1rem;
+  }
+
+  #consent-banner {
+    padding: var(--z-sp-lg) var(--z-sp-xl);
+  }
+
+  .banner-buttons button {
+    min-width: 150px;
+  }
+
+  .modal-buttons button {
+    min-width: 140px;
+  }
+}
+
+@media (min-width: 769px) {
+  #consent-banner {
+    padding: var(--z-sp-xl) var(--z-sp-2xl);
+  }
+
+  .banner-buttons {
+    flex-direction: row;
+  }
+
+  .modal-buttons {
+    flex-direction: row;
+  }
+}
+
+/* Ensure no horizontal overflow at any viewport */
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+
+/* --------------------------------------------------------------------------
+   Privacy Settings Footer
+   -------------------------------------------------------------------------- */
+.privacy-settings-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 9000;
+  display: flex;
+  justify-content: center;
+  padding: var(--z-sp-sm) var(--z-sp-md);
+  background-color: var(--z-white);
+  border-top: 1px solid var(--z-border-light);
+}
+
+.privacy-settings-btn {
+  padding: var(--z-sp-sm) var(--z-sp-lg);
+  font-size: var(--z-fs-sm);
+  font-weight: 600;
+  font-family: var(--z-font);
+  border: 1px solid var(--z-border);
+  border-radius: var(--z-btn-border-radius);
+  cursor: pointer;
+  background-color: var(--z-white);
+  color: var(--z-text);
+  transition: background-color var(--z-transition);
+  min-height: 36px;
+}
+
+.privacy-settings-btn:hover {
+  background-color: #f5f5f5;
+}
+
+.privacy-settings-btn:focus-visible {
+  outline: 2px solid var(--z-accent);
+  outline-offset: 2px;
+}

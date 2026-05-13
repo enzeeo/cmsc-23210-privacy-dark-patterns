@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Consent</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- Main News Page (Guardian-style) -->
+  <div id="news-page" class="news-page">
+    <!-- Header -->
+    <header class="guardian-header">
+      <div class="guardian-header__top">
+        <div class="guardian-header__logo">
+          <span class="guardian-logo-text">The Guardian</span>
+        </div>
+        <div class="guardian-header__actions">
+          <a href="#" class="header-link">Print subscriptions</a>
+          <a href="#" class="header-link">Search jobs</a>
+          <a href="#" class="header-link">Sign in</a>
+        </div>
+      </div>
+      <nav class="guardian-nav" aria-label="Main navigation">
+        <ul class="guardian-nav__list">
+          <li class="guardian-nav__item guardian-nav__item--active"><a href="#">News</a></li>
+          <li class="guardian-nav__item"><a href="#">Opinion</a></li>
+          <li class="guardian-nav__item"><a href="#">Sport</a></li>
+          <li class="guardian-nav__item"><a href="#">Culture</a></li>
+          <li class="guardian-nav__item"><a href="#">Lifestyle</a></li>
+        </ul>
+      </nav>
+      <div class="guardian-subnav">
+        <a href="#" class="subnav-link">World</a>
+        <a href="#" class="subnav-link">UK</a>
+        <a href="#" class="subnav-link">Climate crisis</a>
+        <a href="#" class="subnav-link">Ukraine</a>
+        <a href="#" class="subnav-link">Environment</a>
+        <a href="#" class="subnav-link">Science</a>
+        <a href="#" class="subnav-link">Tech</a>
+        <a href="#" class="subnav-link">Business</a>
+      </div>
+    </header>
+
+    <!-- News Content -->
+    <main class="news-content">
+      <section class="news-section">
+        <h2 class="section-label">News</h2>
+        <div class="news-grid">
+          <!-- Lead Story -->
+          <article class="news-card news-card--lead">
+            <div class="news-card__image news-card__image--lead"></div>
+            <div class="news-card__body">
+              <span class="news-card__kicker">Climate crisis</span>
+              <h3 class="news-card__headline news-card__headline--lead">Global temperatures reach record highs as world
+                leaders gather for emergency summit</h3>
+              <p class="news-card__standfirst">Scientists warn that immediate action is needed to prevent irreversible
+                damage to ecosystems worldwide</p>
+              <time class="news-card__time">2h ago</time>
+            </div>
+          </article>
+
+          <!-- Secondary Stories -->
+          <div class="news-sidebar">
+            <article class="news-card news-card--compact">
+              <span class="news-card__kicker">UK politics</span>
+              <h3 class="news-card__headline">Government announces new housing policy amid growing affordability
+                concerns</h3>
+              <time class="news-card__time">3h ago</time>
+            </article>
+            <article class="news-card news-card--compact">
+              <span class="news-card__kicker">World</span>
+              <h3 class="news-card__headline">Argentina in spotlight over hantavirus as authorities retrace footsteps of
+                ship's passengers</h3>
+              <time class="news-card__time">4h ago</time>
+            </article>
+            <article class="news-card news-card--compact">
+              <span class="news-card__kicker">Technology</span>
+              <h3 class="news-card__headline">AI regulation debate intensifies as new models demonstrate unprecedented
+                capabilities</h3>
+              <time class="news-card__time">5h ago</time>
+            </article>
+            <article class="news-card news-card--compact">
+              <span class="news-card__kicker">US news</span>
+              <h3 class="news-card__headline">US passengers stranded on cruise ship to be repatriated following port
+                dispute</h3>
+              <time class="news-card__time">6h ago</time>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- More Stories Row -->
+      <section class="news-section">
+        <div class="news-row">
+          <article class="news-card news-card--row">
+            <div class="news-card__image news-card__image--small"></div>
+            <div class="news-card__body">
+              <span class="news-card__kicker">US-Israel war on Iran</span>
+              <h3 class="news-card__headline">Trump calls Iran's response to peace plan 'very positive development'</h3>
+            </div>
+          </article>
+          <article class="news-card news-card--row">
+            <div class="news-card__image news-card__image--small"></div>
+            <div class="news-card__body">
+              <span class="news-card__kicker">Iran</span>
+              <h3 class="news-card__headline">Nobel laureate's smuggled memoir reveals life inside Tehran's political
+                prisons</h3>
+            </div>
+          </article>
+          <article class="news-card news-card--row">
+            <div class="news-card__image news-card__image--small"></div>
+            <div class="news-card__body">
+              <span class="news-card__kicker">Science</span>
+              <h3 class="news-card__headline">Breakthrough in quantum computing brings practical applications closer to
+                reality</h3>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Opinion Section -->
+      <section class="news-section news-section--opinion">
+        <h2 class="section-label">Opinion</h2>
+        <div class="news-row">
+          <article class="news-card news-card--opinion">
+            <div class="news-card__body">
+              <span class="news-card__kicker">Editorial</span>
+              <h3 class="news-card__headline">The Guardian view on digital privacy: users deserve better choices</h3>
+            </div>
+          </article>
+          <article class="news-card news-card--opinion">
+            <div class="news-card__body">
+              <span class="news-card__kicker">Comment</span>
+              <h3 class="news-card__headline">We need to talk about how tech companies handle our personal data</h3>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Privacy Settings Footer Link (shown after consent is given) -->
+    <footer id="privacy-settings-footer" class="privacy-settings-footer hidden">
+      <button id="btn-privacy-settings" class="privacy-settings-btn" aria-label="Manage privacy settings">Privacy
+        Settings</button>
+    </footer>
+
+    <!-- Consent Banner -->
+    <div id="consent-modal" class="consent-banner" role="dialog" aria-modal="true" aria-labelledby="banner-title">
+      <div class="consent-banner__content">
+        <h2 id="banner-title" class="consent-banner__title">Your Privacy Choices</h2>
+        <p class="consent-banner__description">
+          We use cookies and similar technologies to store and access information on your device.
+          This helps us provide you with a better experience, analyse site usage, and assist in our marketing efforts.
+          You can choose to accept all, reject all, or configure your preferences individually.
+        </p>
+        <div class="consent-banner__buttons">
+          <button class="consent-banner-btn" id="btn-reject">Reject All</button>
+          <button class="consent-banner-btn" id="btn-configure">Configure Settings</button>
+          <button class="consent-banner-btn" id="btn-accept-all">Accept All</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Page (shown when "Configure Settings" is clicked) -->
+  <div id="settings-page" class="settings-page hidden" role="region" aria-label="Privacy Settings">
+    <div class="settings-page__content">
+      <h2>Privacy Settings</h2>
+      <div class="settings-page__categories">
+        <!-- Category 1: Store and Access Information on Device -->
+        <div class="category-item">
+          <div class="category-item__info">
+            <h3 class="category-item__name">Store and Access Information on Device</h3>
+            <p class="category-item__description">Allow storage of information on your device, such as cookies and
+              device identifiers.</p>
+          </div>
+          <button class="toggle-control" role="switch" aria-checked="false"
+            aria-label="Store and Access Information on Device" data-category="storeAccessDevice">
+            <span class="toggle-control__slider"></span>
+          </button>
+        </div>
+
+        <!-- Category 2: Personalised Advertising -->
+        <div class="category-item">
+          <div class="category-item__info">
+            <h3 class="category-item__name">Personalised Advertising</h3>
+            <p class="category-item__description">Allow personalised ads based on your browsing activity and profile.
+            </p>
+          </div>
+          <button class="toggle-control" role="switch" aria-checked="false" aria-label="Personalised Advertising"
+            data-category="personalisedAdvertising">
+            <span class="toggle-control__slider"></span>
+          </button>
+        </div>
+
+        <!-- Category 3: Personalised Content -->
+        <div class="category-item">
+          <div class="category-item__info">
+            <h3 class="category-item__name">Personalised Content</h3>
+            <p class="category-item__description">Allow content to be tailored to your interests and browsing history.
+            </p>
+          </div>
+          <button class="toggle-control" role="switch" aria-checked="false" aria-label="Personalised Content"
+            data-category="personalisedContent">
+            <span class="toggle-control__slider"></span>
+          </button>
+        </div>
+
+        <!-- Category 4: Analytics and Measurement -->
+        <div class="category-item">
+          <div class="category-item__info">
+            <h3 class="category-item__name">Analytics and Measurement</h3>
+            <p class="category-item__description">Allow measurement of site usage and performance to improve services.
+            </p>
+          </div>
+          <button class="toggle-control" role="switch" aria-checked="false" aria-label="Analytics and Measurement"
+            data-category="analyticsMeasurement">
+            <span class="toggle-control__slider"></span>
+          </button>
+        </div>
+
+        <!-- Category 5: Special Purposes -->
+        <div class="category-item">
+          <div class="category-item__info">
+            <h3 class="category-item__name">Special Purposes</h3>
+            <p class="category-item__description">Allow data processing for security, fraud prevention, and debugging.
+            </p>
+          </div>
+          <button class="toggle-control" role="switch" aria-checked="false" aria-label="Special Purposes"
+            data-category="specialPurposes">
+            <span class="toggle-control__slider"></span>
+          </button>
+        </div>
+
+        <!-- Category 6: Features -->
+        <div class="category-item">
+          <div class="category-item__info">
+            <h3 class="category-item__name">Features</h3>
+            <p class="category-item__description">Allow technical features such as content delivery and geolocation.</p>
+          </div>
+          <button class="toggle-control" role="switch" aria-checked="false" aria-label="Features"
+            data-category="features">
+            <span class="toggle-control__slider"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="settings-page__action-bar">
+        <button class="action-btn" id="btn-save-close">Save and Close</button>
+        <button class="action-btn" id="btn-reject-all">Reject All</button>
+        <button class="action-btn" id="btn-accept-all-close">Accept All</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="consent.js"></script>
+</body>
+
+</html>
